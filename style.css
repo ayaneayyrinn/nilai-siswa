@@ -1,0 +1,134 @@
+/* ===== Variabel warna & ukuran (palet pastel) ===== */
+:root {
+  --bg: #FAF8FD;          /* latar halaman: putih lavender */
+  --kartu: #FFFFFF;       /* latar kartu */
+  --tinta: #3F3D56;       /* warna teks utama */
+  --tinta-lembut: #8A88A0;/* warna teks sekunder */
+  --garis: #ECE8F5;       /* warna garis tipis */
+  --lilac: #8E7CC3;       /* aksen utama */
+  --lilac-muda: #EDE7FB;  /* aksen utama versi muda */
+  --peach: #FDE9DF;       /* kartu nilai tertinggi */
+  --sky: #DDEBFA;         /* kartu nilai terendah */
+  --mint: #DDF3E8;        /* kartu siswa lulus */
+  --lulus: #2F8F6B;       /* teks status lulus */
+  --gagal: #C4627A;       /* teks status tidak lulus */
+}
+
+/* Reset dasar */
+* { box-sizing: border-box; } /* ukuran elemen termasuk padding */
+body {
+  margin: 0;                                   /* hapus margin bawaan */
+  background: var(--bg);                       /* warna latar */
+  color: var(--tinta);                         /* warna teks */
+  font-family: 'Nunito', system-ui, sans-serif;/* font utama */
+  line-height: 1.6;                            /* jarak antarbaris */
+}
+
+/* ===== Kop sekolah ===== */
+.kop {
+  text-align: center;                          /* rata tengah */
+  padding: 40px 20px 28px;                     /* ruang dalam */
+  background: linear-gradient(180deg, var(--lilac-muda), var(--bg)); /* gradasi lembut ke bawah */
+  border-bottom: 3px double var(--garis);      /* garis ganda khas kop surat */
+}
+.logo { width: 80px; height: 80px; object-fit: contain; margin-bottom: 8px; } /* ukuran logo, gambar tidak gepeng */
+.kop h1 { margin: 0; font-size: 1.6rem; font-weight: 800; } /* judul aplikasi */
+.sekolah { margin: 2px 0 0; font-weight: 700; color: var(--lilac); } /* nama sekolah */
+.alamat { margin: 0; font-size: .85rem; color: var(--tinta-lembut); } /* alamat sekolah */
+
+/* ===== Wadah & kartu ===== */
+.wadah { max-width: 960px; margin: 0 auto; padding: 28px 18px 40px; } /* lebar maksimum konten */
+.kartu {
+  background: var(--kartu);                    /* latar putih */
+  border: 1px solid var(--garis);              /* garis tipis */
+  border-radius: 18px;                         /* sudut membulat */
+  padding: 24px;                               /* ruang dalam */
+  margin-bottom: 24px;                         /* jarak antarkartu */
+  box-shadow: 0 6px 24px rgba(142,124,195,.08);/* bayangan lembut keunguan */
+}
+.kartu h2 { margin: 0 0 14px; font-size: 1.15rem; } /* judul kartu */
+
+/* ===== Notifikasi ===== */
+.notif { padding: 12px 16px; border-radius: 12px; margin-bottom: 20px; font-weight: 600; } /* kotak pesan */
+.notif-ok { background: var(--mint); color: var(--lulus); }   /* pesan sukses */
+.notif-err { background: #FBE3E8; color: var(--gagal); }      /* pesan galat */
+
+/* ===== Form ===== */
+.form label { display: block; font-size: .85rem; font-weight: 700; margin: 12px 0 4px; } /* label */
+.form input[type=text], .form input[type=number] {
+  width: 100%;                                 /* penuh selebar kolom */
+  padding: 10px 14px;                          /* ruang dalam input */
+  border: 1.5px solid var(--garis);            /* garis input */
+  border-radius: 10px;                         /* sudut membulat */
+  font: inherit;                               /* ikut font halaman */
+  color: var(--tinta);                         /* warna teks */
+  background: #FDFCFF;                         /* latar input */
+}
+.form input:focus { outline: 3px solid var(--lilac-muda); border-color: var(--lilac); } /* tanda fokus keyboard */
+.baris-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } /* tiga kolom nilai */
+
+/* ===== Tombol ===== */
+.tombol {
+  display: inline-block; margin-top: 18px;     /* tampil sebagai blok kecil */
+  padding: 11px 24px; border: 0; border-radius: 999px; /* bentuk pil */
+  background: var(--lilac); color: #fff;       /* warna tombol */
+  font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; /* gaya teks */
+  transition: background .2s;                  /* animasi saat hover */
+}
+.tombol:hover { background: #7A68B0; }         /* warna saat disorot */
+.tombol-kembali { margin-top: 24px; }          /* jarak tombol kembali */
+.tombol-kecil {
+  padding: 6px 14px; border: 1.5px solid var(--garis); border-radius: 999px; /* tombol kecil */
+  background: #fff; color: var(--tinta-lembut); font: inherit; font-size: .8rem; cursor: pointer; /* gaya */
+}
+.tombol-kecil:hover { border-color: var(--lilac); color: var(--lilac); } /* saat disorot */
+
+/* ===== Kartu statistik ===== */
+.statistik { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; } /* tiga kartu sejajar */
+.statistik.kecil { grid-template-columns: repeat(2, 1fr); margin: 24px 0 0; } /* versi dua kartu */
+.stat { border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; } /* kartu ringkasan */
+.stat.peach { background: var(--peach); } /* warna persik */
+.stat.sky { background: var(--sky); }     /* warna langit */
+.stat.mint { background: var(--mint); }   /* warna mint */
+.stat-label { font-size: .85rem; font-weight: 700; color: var(--tinta-lembut); } /* label kartu */
+.stat strong { font-size: 2rem; font-weight: 800; line-height: 1.2; } /* angka besar */
+.stat strong small { font-size: .9rem; font-weight: 600; color: var(--tinta-lembut); } /* teks "dari n" */
+.stat-ket { font-size: .85rem; } /* keterangan kecil */
+
+/* ===== Tabel ===== */
+.judul-tabel { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; } /* judul + tombol */
+.judul-tabel h2 { margin: 0; } /* hapus margin judul */
+.gulung { overflow-x: auto; } /* geser horizontal di layar kecil */
+table { width: 100%; border-collapse: collapse; font-size: .92rem; } /* tabel penuh */
+th { background: var(--lilac-muda); text-align: left; padding: 11px 12px; font-weight: 700; white-space: nowrap; } /* kepala tabel */
+th:first-child { border-radius: 10px 0 0 10px; } /* sudut kiri kepala */
+th:last-child { border-radius: 0 10px 10px 0; }  /* sudut kanan kepala */
+td { padding: 11px 12px; border-bottom: 1px solid var(--garis); } /* sel isi */
+tbody tr:hover { background: #FCFBFF; } /* baris disorot */
+td.nama { font-weight: 700; } /* nama dicetak tebal */
+.kosong { text-align: center; color: var(--tinta-lembut); padding: 28px; } /* tampilan data kosong */
+
+/* ===== Lencana status ===== */
+.lencana { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: .8rem; font-weight: 700; } /* bentuk lencana */
+.lencana.lulus { background: var(--mint); color: var(--lulus); } /* lencana lulus */
+.lencana.gagal { background: #FBE3E8; color: var(--gagal); }     /* lencana tidak lulus */
+
+/* ===== Kolom aksi ===== */
+.aksi { display: flex; gap: 12px; align-items: center; } /* detail + hapus sejajar */
+.aksi form { margin: 0; } /* hapus margin form */
+.link-detail { color: var(--lilac); font-weight: 700; } /* link detail */
+.link-hapus { border: 0; background: none; color: var(--gagal); font: inherit; font-weight: 700; cursor: pointer; padding: 0; } /* tombol hapus bergaya teks */
+.link-hapus:hover, .link-detail:hover { text-decoration: underline; } /* garis bawah saat disorot */
+
+/* ===== Halaman detail ===== */
+.sapaan { margin: -6px 0 16px; font-size: 1.6rem; font-weight: 800; color: var(--lilac); } /* nama besar */
+
+/* ===== Footer ===== */
+.kaki { text-align: center; font-size: .82rem; color: var(--tinta-lembut); padding: 0 20px 30px; } /* teks kaki halaman */
+
+/* ===== Responsif (layar kecil) ===== */
+@media (max-width: 640px) {
+  .statistik, .statistik.kecil { grid-template-columns: 1fr; } /* kartu statistik menumpuk */
+  .baris-3 { grid-template-columns: 1fr; }                     /* input nilai menumpuk */
+  .kop h1 { font-size: 1.3rem; }                               /* judul lebih kecil */
+}
